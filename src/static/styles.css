@@ -315,6 +315,11 @@ button {
   transition: background-color 0.2s;
 }
 
+input {
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
 /* Tooltip styles */
 .tooltip {
   position: relative;
