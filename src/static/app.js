@@ -24,6 +24,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const loginForm = document.getElementById("login-form");
   const closeLoginModal = document.querySelector(".close-login-modal");
   const loginMessage = document.getElementById("login-message");
+  const themeToggle = document.getElementById("theme-toggle");
+
+  function setTheme(isDark) {
+    document.body.dataset.theme = isDark ? "dark" : "light";
+    themeToggle.setAttribute("aria-pressed", isDark);
+    themeToggle.setAttribute(
+      "aria-label",
+      `Switch to ${isDark ? "light" : "dark"} mode`
+    );
+    themeToggle.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+    localStorage.setItem("themePreference", isDark ? "dark" : "light");
+  }
+
+  setTheme(localStorage.getItem("themePreference") === "dark");
+  themeToggle.addEventListener("click", () => {
+    setTheme(document.body.dataset.theme !== "dark");
+  });
 
   // Activity categories with corresponding colors
   const activityTypes = {
